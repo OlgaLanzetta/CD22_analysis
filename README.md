@@ -26,12 +26,18 @@ The pipeline is in scripts/preprocessing_tcr_wt_github.R and prompts for the wor
 
     Normalization, PCA, batch integration with Harmony (IntegrateLayers), clustering, and UMAP up to saving the integrated object.
 
-4. Reproducibility, renv.lock, and Cross-Environment Variability
+4. Processed .rds Objects and Zenodo
+
+Processed .rds files (such as so_list.rds and seurat.integrated_processed_harmony_final.rds) are archived on Zenodo: [https://doi.org/10.5281/zenodo.25133594](https://doi.org/10.5281/zenodo.25133594).
+
+After downloading the .rds files locally into your working directory, load them in R with readRDS().
+
+5. Reproducibility, renv.lock, and Cross-Environment Variability
 
 renv.lock records R package versions from the reference environment. Even when restoring from the lock file, numerical values, clusters, and UMAP coordinates can still vary due to:
 
-    Differences across versions and subversions of R, Bioconductor, or packages compiled or resolved differently across environments.
+    Differences across R versions and subversions, Bioconductor versions, or packages compiled or resolved differently across environments.
 
     Differences in C/C++ compilers and underlying C/C++ libraries (such as linear algebra, BLAS/LAPACK, compiler flags, or C++ routines in Seurat, Harmony, and scDblFinder), where minor floating-point differences can affect tie-breaking, neighbor graphs, clustering, or UMAP layout.
 
-    Differences in CPU architecture, thread count or parallel execution, and random seeds.
+    Differences in CPU architecture, thread count, or parallel execution, and random seeds.
