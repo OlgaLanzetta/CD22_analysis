@@ -1,0 +1,13 @@
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/staging/
+*.rds
+*.h5
+*.h5ad
+*.loom
+.Rhistory
+.RData
+.Rproj.user
