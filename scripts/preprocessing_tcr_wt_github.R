@@ -135,7 +135,7 @@ dims <- 40
 obj <- FindNeighbors(obj, reduction = "Harmony", dims = 1:dims)
 obj <- FindClusters(obj, resolution = 0.3, cluster.name = "harmony_0.3")
 obj <- FindClusters(obj, resolution = 0.35, cluster.name = "harmony_0.35")
-obj <- FindClusters(obj, resolution = 0.4, cluster.name
+obj <- FindClusters(obj, resolution = 0.4, cluster.name = "harmony_0.4")
 
 obj <- RunUMAP(obj, reduction = "Harmony", reduction.name = "umap_harmony", dims = 1:dims)
 obj$sample <- obj$orig.ident
